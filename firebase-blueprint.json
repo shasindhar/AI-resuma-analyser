@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Analysis": {
+      "title": "Resume Analysis",
+      "description": "Stores the results of a resume analysis against a job role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who uploaded the resume." },
+        "jobRole": { "type": "string", "description": "The selected job role (e.g., Web Developer)." },
+        "score": { "type": "number", "description": "The overall match score (0-100)." },
+        "skillMatch": { "type": "number", "description": "Percentage of skills matched." },
+        "matchedSkills": { "type": "array", "items": { "type": "string" }, "description": "List of skills found in the resume." },
+        "missingSkills": { "type": "array", "items": { "type": "string" }, "description": "List of skills missing from the resume." },
+        "suggestions": { "type": "array", "items": { "type": "string" }, "description": "AI-generated suggestions for improvement." },
+        "resumeText": { "type": "string", "description": "The extracted text from the resume." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of the analysis." }
+      },
+      "required": ["userId", "jobRole", "score", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analyses/{analysisId}": {
+      "schema": "Analysis",
+      "description": "Collection of resume analysis results."
+    }
+  }
+}

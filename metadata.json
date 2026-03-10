@@ -1,0 +1,5 @@
+{
+  "name": "AI Resume Analyzer",
+  "description": "A modern web application to analyze resumes against job roles using AI, providing scores, skill matching, and improvement suggestions.",
+  "requestFramePermissions": []
+}
